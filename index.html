@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medium Blog Post Clone</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="src/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@400;600&family=Lora:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body class="bg-[#fafafa] font-sans">
+    <!-- Scroll Progress Bar -->
+    <div id="scroll-progress-bar" class="fixed top-0 left-0 h-1 bg-[#02b875] w-0 z-50"></div>
+
+    <!-- Header -->
+    <header class="bg-white/95 backdrop-blur-sm border-b border-gray-200 sticky top-0 z-40">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex items-center space-x-4">
+                    <img src="https://miro.medium.com/v2/resize:fit:8978/1*s986xIGqhfsN8U--09_AdA.png" alt="Medium Logo" class="h-8">
+                </div>
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex items-center space-x-6">
+                    <div class="relative">
+                         <input type="text" placeholder="Search" class="bg-gray-100 rounded-full pl-10 pr-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#02b875] w-64 transition-all duration-300 ease-in-out focus:w-72">
+                         <svg class="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-gray-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                    </div>
+                    <a href="#" class="text-gray-600 hover:text-black transition-colors">Write</a>
+                    <a href="#" class="text-gray-600 hover:text-black transition-colors">Sign In</a>
+                    <a href="#" class="bg-black text-white rounded-full px-4 py-2 text-sm font-semibold hover:bg-gray-800 transition-colors">Get started</a>
+                    <img src="https://placehold.co/40x40" alt="Profile" class="h-10 w-10 rounded-full cursor-pointer">
+                </div>
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-gray-600 hover:text-black focus:outline-none">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-black hover:bg-gray-50">Write</a>
+                <a href="#" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-black hover:bg-gray-50">Sign In</a>
+                <a href="#" class="block px-3 py-2 rounded-md text-base font-medium text-white bg-black hover:bg-gray-800">Get started</a>
+            </div>
+            <div class="pt-4 pb-3 border-t border-gray-200">
+                <div class="flex items-center px-5">
+                    <img src="https://placehold.co/40x40" alt="Profile" class="h-10 w-10 rounded-full">
+                    <div class="ml-3">
+                        <div class="text-base font-medium text-gray-800">Jane Doe</div>
+                        <div class="text-sm font-medium text-gray-500">jane.doe@example.com</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-8">
+        <div class="flex flex-col lg:flex-row gap-8">
+            <!-- Article Content -->
+            <article class="w-full lg:w-2/3">
+                <!-- Hero Section -->
+                <section class="mb-8 fade-in-section">
+                    <h1 class="text-4xl md:text-5xl font-bold font-serif text-gray-900 mb-4" style="font-family: 'Playfair Display', serif;">The Art of Minimalist Design</h1>
+                    <p class="text-xl text-gray-600 mb-6">Embracing "less is more" in web design for a cleaner, more focused user experience.</p>
+                    <div class="flex items-center">
+                        <img src="https://placehold.co/50x50" alt="Author Avatar" class="h-12 w-12 rounded-full mr-4">
+                        <div>
+                            <p class="font-semibold text-gray-800">Jane Doe</p>
+                            <p class="text-sm text-gray-600">Published on Oct 2, 2025 · 7 min read</p>
+                        </div>
+                        <button class="ml-auto bg-[#02b875] text-white rounded-full px-4 py-2 text-sm font-semibold hover:bg-emerald-700 transition-colors">Follow</button>
+                    </div>
+                </section>
+
+                <!-- Article Body -->
+                <div class="prose lg:prose-xl max-w-none">
+                    <p class="fade-in-section">Minimalism, as a design philosophy, is not about stripping away everything, but rather about being intentional with every element. It’s the practice of prioritizing content and removing distractions to create a serene and focused digital environment. When applied to web design, it results in interfaces that are not only beautiful but also highly functional.</p>
+                    <figure class="fade-in-section">
+                        <img src="https://placehold.co/800x500" alt="Abstract minimalist art" class="rounded-lg shadow-lg hover:shadow-xl transition-shadow">
+                        <figcaption>Minimalist design emphasizes whitespace and clean lines.</figcaption>
+                    </figure>
+                    <h2 class="fade-in-section">The Core Principles</h2>
+                    <p class="fade-in-section">At its heart, minimalist design adheres to a few key principles: ample whitespace, a limited color palette, and strong, clear typography. The goal is to guide the user’s eye to the most important content without overwhelming them with visual noise.</p>
+                    <blockquote class="fade-in-section">"The ability to simplify means to eliminate the unnecessary so that the necessary may speak." - Hans Hofmann</blockquote>
+                    <p class="fade-in-section">This quote perfectly encapsulates the spirit of minimalism. By removing superfluous elements, we give more power and clarity to what remains. This is especially crucial in a world saturated with information, where users crave simplicity and ease of use.</p>
+                    <pre class="fade-in-section"><code class="language-css">
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: #fafafa;
+  line-height: 1.6;
+}
+                    </code></pre>
+                    <p>Code snippets, like the one above, should be presented cleanly, with syntax highlighting to improve readability for developers. It's another example of how thoughtful design can enhance specialized content.</p>
+                </div>
+            </article>
+
+            <!-- Sidebar -->
+            <aside class="w-full lg:w-1/3 lg:sticky top-24 self-start sidebar">
+                <div class="bg-white p-6 rounded-lg">
+                    <h3 class="font-bold text-lg mb-4">Recommended Posts</h3>
+                    <div class="space-y-4">
+                        <div>
+                            <h4 class="font-semibold text-gray-800 hover:text-[#02b875] cursor-pointer">The Psychology of Color in Branding</h4>
+                            <p class="text-sm text-gray-600">John Smith</p>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-gray-800 hover:text-[#02b875] cursor-pointer">A Guide to Perfect Typography</h4>
+                            <p class="text-sm text-gray-600">Emily White</p>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-gray-800 hover:text-[#02b875] cursor-pointer">Understanding Grid Systems in UI Design</h4>
+                            <p class="text-sm text-gray-600">Chris Green</p>
+                        </div>
+                    </div>
+                    <div class="mt-6">
+                        <h3 class="font-bold text-lg mb-4">Tags</h3>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="bg-gray-200 text-gray-700 text-sm font-medium px-3 py-1 rounded-full cursor-pointer hover:bg-gray-300">Design</span>
+                            <span class="bg-gray-200 text-gray-700 text-sm font-medium px-3 py-1 rounded-full cursor-pointer hover:bg-gray-300">Minimalism</span>
+                            <span class="bg-gray-200 text-gray-700 text-sm font-medium px-3 py-1 rounded-full cursor-pointer hover:bg-gray-300">Web Dev</span>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <!-- Floating Clap Button -->
+    <button id="clap-btn" class="fixed bottom-10 right-10 bg-white rounded-full p-4 shadow-lg border border-gray-200 hover:border-[#02b875] transition-colors">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-gray-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 9V5a3 3 0 00-3-3l-4 9v11h11.28a2 2 0 002-1.7l1.38-9a2 2 0 00-2-2.3H14z" />
+        </svg>
+    </button>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-gray-200 mt-12 py-8">
+        <div class="container mx-auto px-4 text-center text-gray-600">
+            <p>&copy; 2025 Medium Clone. All Rights Reserved.</p>
+            <div class="flex justify-center space-x-6 mt-4">
+                <a href="#" class="hover:text-black">About</a>
+                <a href="#" class="hover:text-black">Terms</a>
+                <a href="#" class="hover:text-black">Privacy</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="src/main.js"></script>
+</body>
+</html>
